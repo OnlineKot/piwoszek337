@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f1a" />
+<title>Potwory Atakują! 🎯</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game"></canvas>
+
+    <!-- ===== EKRAN TYTUŁOWY ===== -->
+    <section id="screen-title" class="screen active">
+      <div class="panel">
+        <h1 class="logo">POTWORY<span>ATAKUJĄ!</span></h1>
+        <p class="tagline">Wybierz bohatera i odeprzyj falę kolorowych potworów.</p>
+        <button class="btn btn-big" id="btn-start">▶ GRAJ</button>
+        <button class="btn btn-ghost" id="btn-how">Jak grać?</button>
+        <p class="credits">Sterowanie dotykowe • HTML5 Canvas</p>
+      </div>
+    </section>
+
+    <!-- ===== WYBÓR BOHATERA ===== -->
+    <section id="screen-select" class="screen">
+      <div class="panel">
+        <h2 class="title">WYBIERZ BOHATERA</h2>
+        <div id="hero-list" class="hero-list"></div>
+        <button class="btn btn-big" id="btn-play">DO BOJU! ⚔️</button>
+        <button class="btn btn-ghost" id="btn-back-title">‹ Wstecz</button>
+      </div>
+    </section>
+
+    <!-- ===== INSTRUKCJA ===== -->
+    <section id="screen-how" class="screen">
+      <div class="panel">
+        <h2 class="title">JAK GRAĆ</h2>
+        <ul class="how-list">
+          <li><b>Lewy joystick</b> — poruszaj bohaterem.</li>
+          <li><b>Prawy joystick</b> — celuj i strzelaj automatycznie.</li>
+          <li>Na komputerze: <b>WASD/strzałki</b> + <b>mysz</b> do celowania, klik strzela.</li>
+          <li>Pokonuj potwory, zdobywaj punkty i przetrwaj jak najwięcej fal!</li>
+          <li>Zbieraj świecące <b>serduszka</b> 💚 by odzyskać życie.</li>
+        </ul>
+        <button class="btn btn-big" id="btn-back-title2">Rozumiem!</button>
+      </div>
+    </section>
+
+    <!-- ===== HUD ===== -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-chip" id="hud-health">
+          <span class="hud-ico">❤️</span>
+          <div class="bar"><div class="bar-fill" id="health-fill"></div></div>
+        </div>
+        <div class="hud-chip" id="hud-score">⭐ <span id="score-val">0</span></div>
+        <div class="hud-chip" id="hud-wave">FALA <span id="wave-val">1</span></div>
+        <button class="hud-chip hud-btn" id="btn-pause">⏸</button>
+      </div>
+    </div>
+
+    <!-- ===== STEROWANIE DOTYKOWE ===== -->
+    <div id="touch-controls" class="hidden">
+      <div class="stick" id="stick-move"><div class="stick-knob" id="knob-move"></div></div>
+      <div class="stick" id="stick-aim"><div class="stick-knob" id="knob-aim"></div></div>
+    </div>
+
+    <!-- ===== PAUZA ===== -->
+    <section id="screen-pause" class="screen overlay">
+      <div class="panel">
+        <h2 class="title">PAUZA</h2>
+        <button class="btn btn-big" id="btn-resume">▶ Wróć do gry</button>
+        <button class="btn btn-ghost" id="btn-quit">Zakończ grę</button>
+      </div>
+    </section>
+
+    <!-- ===== KONIEC GRY ===== -->
+    <section id="screen-over" class="screen overlay">
+      <div class="panel">
+        <h2 class="title title-red">KONIEC GRY</h2>
+        <div class="over-stats">
+          <div><span class="big" id="over-score">0</span><small>Punkty</small></div>
+          <div><span class="big" id="over-wave">0</span><small>Fale</small></div>
+          <div><span class="big" id="over-kills">0</span><small>Potwory</small></div>
+        </div>
+        <p class="over-best">Najlepszy wynik: <b id="over-best">0</b></p>
+        <button class="btn btn-big" id="btn-again">↻ Jeszcze raz</button>
+        <button class="btn btn-ghost" id="btn-over-title">Menu główne</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
